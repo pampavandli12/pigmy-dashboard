@@ -49,14 +49,14 @@ describe('peocitHandler', () => {
       users: [
         {
           schemeId: '38',
-          accountNumber: '087',
+          accountNumber: '0087',
           customerName: 'B VINAY KUMAR',
           currentBalance: 22990,
           lastDepositDate: '19-08-26',
         },
         {
           schemeId: '38',
-          accountNumber: '104',
+          accountNumber: '0104',
           customerName: 'VEERUPAKSHA GOUD',
           currentBalance: 90,
           lastDepositDate: '19-08-26',

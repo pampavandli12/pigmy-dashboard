@@ -32,7 +32,7 @@ const buildUploadAccountsPayload = ({
     if (!accountId || !customerName) return; // skip invalid lines
     users.push({
       schemeId: accountId.slice(0, 2),
-      accountNumber: accountId.slice(-3),
+      accountNumber: accountId.slice(2),
       customerName,
       currentBalance: toNumber(columns[3]),
       lastDepositDate,
