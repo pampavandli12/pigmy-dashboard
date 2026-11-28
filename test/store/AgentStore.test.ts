@@ -133,6 +133,7 @@ describe('AgentStore', () => {
       },
     ]);
     agentApi.deleteTransaction.mockResolvedValue(undefined);
+    agentApi.deviceReset.mockResolvedValue(undefined);
     agentApi.fetchTransactions
       .mockResolvedValueOnce([
         {
@@ -170,6 +171,11 @@ describe('AgentStore', () => {
       .getState()
       .voidTransaction(1, 77, '2026-04-27');
 
+    agentApi.fetchAgents.mockClear();
+    await useAgentStore.getState().resetDevice('9876543210');
+    expect(agentApi.deviceReset).toHaveBeenCalledWith('9876543210');
+    expect(agentApi.fetchAgents).toHaveBeenCalled();
+
     expect(useAgentStore.getState()).toMatchObject({
       agents: [agent],
       selectedAgent: agent,
@@ -180,6 +186,7 @@ describe('AgentStore', () => {
       exportDepositLoadingStatus: Status.Success,
       fetchPastDepositsLoadingStatus: Status.Success,
       voidTransactionLoadingStatus: Status.Success,
+      resetDeviceStatus: Status.Success,
     });
     expect(useAgentStore.getState().transactions).toHaveLength(0);
     expect(useAgentStore.getState().pastDeposits).toHaveLength(1);

@@ -286,6 +286,8 @@ export const useAgentStore = create<State & Action>((set) => ({
     const alertStore = useAlertStore.getState();
     try {
       await deviceReset(phoneNumber);
+      // Refresh the agent list so deregistration is reflected in the UI.
+      await useAgentStore.getState().fetchAgents();
       set({ resetDeviceStatus: Status.Success });
       alertStore.showAlert(true, 'Device reset successfully', Severity.Success);
     } catch (error) {

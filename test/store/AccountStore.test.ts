@@ -88,7 +88,9 @@ describe('AccountStore', () => {
       userAccounts: [expect.objectContaining({ agentName: 'Agent One' })],
     });
 
+    accountApi.fetchUserAccounts.mockClear();
     await useAccountStore.getState().uploadUserAccount(',77\n001,100,,Asha,500,2026-04-27');
+    expect(accountApi.fetchUserAccounts).toHaveBeenCalled();
     expect(useAccountStore.getState().uploadUserAccountStatus).toBe(
       Status.Success,
     );
@@ -107,6 +109,7 @@ describe('AccountStore', () => {
 
   it('updates uploaded phone numbers with success and error statuses', async () => {
     accountApi.updateUserAccounts.mockResolvedValue({});
+    accountApi.fetchUserAccounts.mockResolvedValue([]);
     useAuthStore.setState({ bankCode: null });
 
     await useAccountStore
@@ -117,6 +120,7 @@ describe('AccountStore', () => {
       bankCode: '',
       userDetailsList: [{ accountNumber: '100', mobilenumber: 9876543210 }],
     });
+    expect(accountApi.fetchUserAccounts).toHaveBeenCalled();
     expect(useAccountStore.getState().userPhoneNumberUpdateStatus).toBe(
       Status.Success,
     );

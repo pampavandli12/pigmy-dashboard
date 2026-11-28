@@ -83,6 +83,8 @@ export const useAccountStore = create<AccountState & Action>((set) => ({
         fileContent,
         bankCode: bankCode || '',
       });
+      // Refresh via the store action so the mapped `userAccounts` state updates.
+      await useAccountStore.getState().fetchUserAccounts();
       set({ uploadUserAccountStatus: Status.Success });
       alertStore.showAlert(
         true,
@@ -111,6 +113,8 @@ export const useAccountStore = create<AccountState & Action>((set) => ({
         userDetailsList: accountData,
       };
       await updateUserAccounts(payload);
+      // Refresh via the store action so the mapped `userAccounts` state updates.
+      await useAccountStore.getState().fetchUserAccounts();
       set({ userPhoneNumberUpdateStatus: Status.Success });
       alertStore.showAlert(
         true,
