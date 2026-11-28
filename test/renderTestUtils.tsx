@@ -364,6 +364,7 @@ export const agent = {
   status: 'active',
   limitAmount: 1000,
   graceDays: 5,
+  offlineTransactionLimit: 100,
   password: '654321',
 } as const;
 

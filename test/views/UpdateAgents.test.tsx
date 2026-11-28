@@ -23,6 +23,7 @@ vi.mock('../../src/components/AgentForm', () => ({
       status: 'active',
       limitAmount: 1000,
       graceDays: 5,
+      offlineTransactionLimit: 100,
     });
     return <div>Agent Code {JSON.stringify(defaultValues)}</div>;
   },

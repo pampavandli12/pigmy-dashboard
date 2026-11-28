@@ -111,11 +111,11 @@ describe('AccountStore', () => {
 
     await useAccountStore
       .getState()
-      .updateUserAccounts([{ accountNumber: 100, mobilenumber: 9876543210 }]);
+      .updateUserAccounts([{ accountNumber: '100', mobilenumber: 9876543210 }]);
 
     expect(accountApi.updateUserAccounts).toHaveBeenCalledWith({
       bankCode: '',
-      userDetailsList: [{ accountNumber: 100, mobilenumber: 9876543210 }],
+      userDetailsList: [{ accountNumber: '100', mobilenumber: 9876543210 }],
     });
     expect(useAccountStore.getState().userPhoneNumberUpdateStatus).toBe(
       Status.Success,
@@ -130,7 +130,7 @@ describe('AccountStore', () => {
 
     await useAccountStore
       .getState()
-      .updateUserAccounts([{ accountNumber: 101, mobilenumber: 9876543211 }]);
+      .updateUserAccounts([{ accountNumber: '101', mobilenumber: 9876543211 }]);
 
     expect(useAccountStore.getState().userPhoneNumberUpdateStatus).toBe(
       Status.Error,

@@ -264,8 +264,8 @@ describe('helpers', () => {
         ]),
       ),
     ).resolves.toEqual([
-      { mobilenumber: '9876543210', accountNumber: 101 },
-      { mobilenumber: '9876543211', accountNumber: 102 },
+      { mobilenumber: '9876543210', accountNumber: '101' },
+      { mobilenumber: '9876543211', accountNumber: '102' },
     ]);
   });
 

@@ -79,7 +79,7 @@ describe('account service', () => {
 
     const updatePayload = {
       bankCode: 'BANK1',
-      userDetailsList: [{ accountNumber: 100, mobilenumber: 9876543210 }],
+      userDetailsList: [{ accountNumber: '100', mobilenumber: 9876543210 }],
     };
     await expect(updateUserAccounts(updatePayload)).resolves.toBe('post-data');
     expect(apiMock.post).toHaveBeenLastCalledWith(

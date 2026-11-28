@@ -73,6 +73,13 @@ export const addAgentSchema = z.object({
     .int('Grace days must be a whole number')
     .min(0, 'Grace days must be 0 or more')
     .optional(),
+
+  offlineTransactionLimit: z.coerce
+    .number({
+      error: (iss) =>
+        iss.input === undefined ? 'Field is required.' : 'Invalid input.',
+    })
+    .min(0, 'Offline transaction limit must be 0 or more'),
 });
 
 export type AddAgentFormInput = z.input<typeof addAgentSchema>;

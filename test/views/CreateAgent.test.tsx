@@ -15,6 +15,7 @@ vi.mock('../../src/components/AgentForm', () => ({
       type: 'agent',
       status: 'active',
       limitAmount: 1000,
+      offlineTransactionLimit: 100,
     });
     return <div>Add New Agent</div>;
   },

@@ -65,6 +65,7 @@ export default function UpdateAgents() {
         agentCode: agentData?.agentCode,
         password: agentData?.password,
         graceDays: agentData?.graceDays,
+        offlineTransactionLimit: agentData?.offlineTransactionLimit,
       }) as UpdateAgentFormValues,
     [agentData],
   );

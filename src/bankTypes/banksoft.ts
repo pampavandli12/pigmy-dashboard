@@ -30,7 +30,7 @@ const buildUploadAccountsPayload = ({
     if (!trimColumn(accountNumber) || !trimColumn(customerName)) return; // skip invalid lines
     userList.push({
       schemeId: trimColumn(schemeId),
-      accountNumber: requireNumber(accountNumber, 'account number'),
+      accountNumber: trimColumn(accountNumber),
       customerName: trimColumn(customerName),
       currentBalance: toNumber(currentBalance),
       lastDepositDate: trimColumn(lastDepositDate),

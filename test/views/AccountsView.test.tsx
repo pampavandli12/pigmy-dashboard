@@ -39,7 +39,7 @@ describe('AccountsView', () => {
     resetRenderStores();
     vi.stubGlobal('FileReader', FileReaderMock);
     vi.mocked(parseCSVFile).mockResolvedValue([
-      { accountNumber: 100, mobilenumber: 9876543210 },
+      { accountNumber: '100', mobilenumber: 9876543210 },
     ]);
   });
 

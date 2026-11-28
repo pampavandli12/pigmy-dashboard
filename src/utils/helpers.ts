@@ -260,7 +260,7 @@ export const parseCSVFile = async (
         resolve(
           jsonData.map((row) => ({
             mobilenumber: row.Mobile1 as number,
-            accountNumber: row.AccountNumber as number,
+            accountNumber: String(row.AccountNumber ?? '').trim(),
           })),
         );
       } catch (error) {

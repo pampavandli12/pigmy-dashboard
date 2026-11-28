@@ -31,6 +31,7 @@ describe('formSchemas', () => {
         agentCode: '101',
         type: 'agent',
         limitAmount: '2500',
+        offlineTransactionLimit: '0',
       }),
     ).toMatchObject({ agentCode: 101, limitAmount: 2500, status: 'Active' });
     expect(
@@ -44,6 +45,7 @@ describe('formSchemas', () => {
         type: 'agent',
         limitAmount: '2500',
         graceDays: '3',
+        offlineTransactionLimit: '0',
       }),
     ).toMatchObject({ graceDays: 3 });
     expect(addAgentSchema.safeParse({}).success).toBe(false);

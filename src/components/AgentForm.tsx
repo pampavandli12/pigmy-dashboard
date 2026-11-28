@@ -540,6 +540,40 @@ function AddAgent(props: AgentFormProps) {
                 )}
               />
             </Box>
+            {/* Offline Transaction Limit */}
+            <Box>
+              <Typography
+                sx={{
+                  fontSize: '14px',
+                  fontWeight: 600,
+                  color: '#333333',
+                  mb: 1,
+                }}
+              >
+                Offline Transaction Limit
+              </Typography>
+              <Controller
+                name='offlineTransactionLimit'
+                control={control}
+                render={({ field }) => (
+                  <TextField
+                    fullWidth
+                    {...field}
+                    name='offlineTransactionLimit'
+                    placeholder='Enter Offline Transaction Limit'
+                    error={!!errors.offlineTransactionLimit}
+                    helperText={errors.offlineTransactionLimit?.message}
+                    variant='outlined'
+                    size='medium'
+                    sx={{
+                      '& .MuiOutlinedInput-root': {
+                        borderRadius: '6px',
+                      },
+                    }}
+                  />
+                )}
+              />
+            </Box>
             {isUpdate && (
               <Box>
                 <Typography

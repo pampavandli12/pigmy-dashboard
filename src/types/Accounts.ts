@@ -15,16 +15,13 @@ export type AccountFetchResponse = Array<Account & { agentName: string }>;
 export type UploadUserAccountPayload = {
   agentCode: number;
   bankCode: string;
-  users: Array<
-    Pick<
-      Account,
-      | 'schemeId'
-      | 'accountNumber'
-      | 'customerName'
-      | 'currentBalance'
-      | 'lastDepositDate'
-    >
-  >;
+  users: Array<{
+    schemeId: string;
+    customerName: string;
+    accountNumber: string;
+    currentBalance: number;
+    lastDepositDate: string;
+  }>;
 };
 
 export type UploadPeocitAccountPayload = {
@@ -54,7 +51,7 @@ export type UploadSledgerAccountPayload = {
 };
 
 export type ParsedPhoneNumberRow = {
-  accountNumber: number;
+  accountNumber: string;
   mobilenumber: number;
 };
 export type AccountUpdatePayload = {

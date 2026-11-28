@@ -43,7 +43,7 @@ describe('banksoftHandler', () => {
       users: [
         {
           schemeId: '001',
-          accountNumber: 100,
+          accountNumber: '100',
           customerName: 'Asha',
           currentBalance: 500,
           lastDepositDate: '2026-04-27',

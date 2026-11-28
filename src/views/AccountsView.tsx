@@ -154,7 +154,7 @@ function AccountsView() {
         flex: 1,
         minWidth: 180,
       },
-      { field: 'accountNumber', headerName: 'Account Number', width: 160 },
+      { field: 'accountNumber', headerName: 'Account Number', width: 160, valueFormatter: (value) => Number(value), },
       {
         field: 'currentBalance',
         headerName: 'Current Balance',
