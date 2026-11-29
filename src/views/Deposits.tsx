@@ -150,18 +150,19 @@ function Deposits() {
   }, [fetchAgentsLoadingStatus, fetchAgents]);
   const columns = useMemo<GridColDef[]>(
     () => [
-      {
-        field: 'depositId',
-        headerName: 'Deposit ID',
-        type: 'number',
-        width: 150,
-      },
+
       {
         field: 'agentName',
         headerName: 'Agent Name',
         type: 'string',
         flex: 1,
         minWidth: 150,
+      },
+      {
+        field: 'agentCode',
+        headerName: 'Agent Code',
+        type: 'number',
+        width: 150,
       },
       {
         field: 'totalDepositedAmount',

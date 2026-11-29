@@ -61,7 +61,7 @@ function AddAgent(props: AgentFormProps) {
     resolver: zodResolver(isUpdate ? updateAgentSchema : addAgentSchema),
     mode: 'onChange', // better UX
     defaultValues: {
-      status: 'active',
+      status: 'Active',
       password: initialPassword,
     },
   });
@@ -71,7 +71,7 @@ function AddAgent(props: AgentFormProps) {
     if (defaultValues) {
       reset({
         ...defaultValues,
-        status: defaultValues.status ?? 'active',
+        status: defaultValues.status ?? 'Active',
       });
     }
   }, [defaultValues, reset]);

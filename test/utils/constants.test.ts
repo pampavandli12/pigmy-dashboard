@@ -4,7 +4,7 @@ import { API_URLS, appConfig } from '../../src/utils/constants';
 describe('constants', () => {
   it('exports app config and API paths', () => {
     expect(appConfig).toMatchObject({
-      apiDomain: 'https://pigmyapp-jomt.onrender.com',
+      apiDomain: 'https://dashboard-service.pigmyconnect.in',
       apiTimeout: 30000,
       logLevel: 'debug',
     });

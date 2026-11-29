@@ -8,7 +8,7 @@ export type AppConfig = {
 
 // Fallbacks used when an env var is not set. VITE_* values (see .env.* files and
 // the deploy platform) take precedence, so the API domain is configurable per build.
-const DEFAULT_API_DOMAIN = 'https://pigmyapp-jomt.onrender.com';
+const DEFAULT_API_DOMAIN = 'https://dashboard-service.pigmyconnect.in';
 const DEFAULT_API_TIMEOUT = import.meta.env.PROD ? 10000 : 30000;
 const DEFAULT_LOG_LEVEL: LogLevel = import.meta.env.PROD ? 'error' : 'debug';
 
