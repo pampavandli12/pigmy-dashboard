@@ -2,6 +2,24 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+## Docker (production build)
+
+The `Dockerfile` builds the app with `pnpm`/`vite build` in a `node` stage, then serves the static `dist/` output with `nginx` (config in `nginx.conf`). Vite build-time env vars come from `.env.production` (the `vite build` default mode), so edit that file before building if you need different values.
+
+Build the image from the project root:
+
+```sh
+docker build -t pigmy-dashboard .
+```
+
+Run it locally, mapping container port 80 to a local port (e.g. 8080):
+
+```sh
+docker run --rm -p 8080:80 pigmy-dashboard
+```
+
+Then open [http://localhost:8080](http://localhost:8080). Stop it with `Ctrl+C` (the container is removed automatically because of `--rm`).
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
