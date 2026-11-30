@@ -43,4 +43,15 @@ describe('Reports', () => {
     expect(html).toContain('Chennai');
     expect(html).toContain('Apply Filter');
   });
+
+  it('renders successfully when sub-branches is not an array', () => {
+    const { auth } = getRenderStoreState();
+    // @ts-expect-error simulating a backend response that omits this field
+    auth.subBranches = undefined;
+
+    const html = renderRoute(<Reports />);
+
+    expect(html).toContain('Reports');
+    expect(html).toContain('Apply Filter');
+  });
 });

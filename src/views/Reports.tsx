@@ -55,7 +55,7 @@ function Reports() {
         ]
       : [];
 
-    return [...currentBranch, ...subBranches];
+    return [...currentBranch, ...(Array.isArray(subBranches) ? subBranches : [])];
   }, [subBranches, currentBankCode, currentBankName, currentCity]);
 
   const buildReportPayload = useCallback(

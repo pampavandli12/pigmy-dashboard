@@ -48,7 +48,7 @@ function Signin() {
       setBankCode(response.bankCode);
       setCity(response.city);
       setBankType(response.bankType);
-      setSubBranches(response.subBranches);
+      setSubBranches(response.subBranches ?? []);
       navigate('/', { replace: true });
     } catch (error) {
       logger.error('Login failed:', error);
