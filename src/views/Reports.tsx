@@ -11,9 +11,33 @@ import { useReportStore } from '../store/ReportStore';
 import { DayPicker, type DateRange } from 'react-day-picker';
 import 'react-day-picker/dist/style.css';
 import { format } from 'date-fns';
-import { DataGrid, type GridColDef } from '@mui/x-data-grid';
+import {
+  DataGrid,
+  GridFooterContainer,
+  GridPagination,
+  type GridColDef,
+} from '@mui/x-data-grid';
 import NoRowsOverlay from '../components/NoRowsOverlay';
 import type { ReportPayload, ReportResponse } from '../types/Report';
+
+declare module '@mui/x-data-grid' {
+  interface FooterPropsOverrides {
+    totalCollectedAmount: number;
+  }
+}
+
+// Defined at module scope so the footer keeps a stable component identity and
+// is not remounted on every parent re-render.
+function ReportsFooter({ totalCollectedAmount }: { totalCollectedAmount: number }) {
+  return (
+    <GridFooterContainer>
+      <Typography variant='body2' sx={{ pl: 2, fontWeight: 600 }}>
+        Total Collected Amount: {totalCollectedAmount.toLocaleString()}
+      </Typography>
+      <GridPagination />
+    </GridFooterContainer>
+  );
+}
 
 function Reports() {
   const [selectedBankCode, setSelectedBankCode] = React.useState<string>();
@@ -144,8 +168,14 @@ function Reports() {
       noResultsOverlay: () => (
         <NoRowsOverlay message='No transactions found for selected filters' />
       ),
+      footer: ReportsFooter,
     }),
     [],
+  );
+
+  const totalCollectedAmount = useMemo(
+    () => reportData.reduce((sum, row) => sum + (row.collectedAmount ?? 0), 0),
+    [reportData],
   );
 
   return (
@@ -296,6 +326,8 @@ function Reports() {
           getRowId={getRowId}
           paginationMode='client'
           slots={gridSlots}
+          slotProps={{ footer: { totalCollectedAmount } }}
+          showToolbar
         />
       </Box>
     </Box>

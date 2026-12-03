@@ -54,4 +54,38 @@ describe('Reports', () => {
     expect(html).toContain('Reports');
     expect(html).toContain('Apply Filter');
   });
+
+  it('shows the total collected amount across all report rows in the grid footer', () => {
+    const { reportStore } = getRenderStoreState();
+    reportStore.reportData = [
+      {
+        accountNumber: 100,
+        customerName: 'Asha',
+        collectedAmount: 1000,
+        schemeName: 'Daily',
+        status: 'C',
+        agentName: 'Agent One',
+        collectedDate: '2026-04-27',
+      },
+      {
+        accountNumber: 101,
+        customerName: 'Bala',
+        collectedAmount: 2345,
+        schemeName: 'Daily',
+        status: 'C',
+        agentName: 'Agent One',
+        collectedDate: '2026-04-28',
+      },
+    ];
+
+    const html = renderRoute(<Reports />);
+
+    expect(html).toContain('Total Collected Amount: 3,345');
+  });
+
+  it('shows a zero total collected amount when there is no report data', () => {
+    const html = renderRoute(<Reports />);
+
+    expect(html).toContain('Total Collected Amount: 0');
+  });
 });

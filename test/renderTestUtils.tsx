@@ -29,6 +29,7 @@ vi.mock('@mui/x-data-grid', () => ({
     rows = [],
     columns = [],
     slots = {},
+    slotProps = {},
     loading = false,
     getRowId,
     onProcessRowUpdateError,
@@ -53,7 +54,8 @@ vi.mock('@mui/x-data-grid', () => ({
       updatedRow: Record<string, unknown>,
       originalRow: Record<string, unknown>,
     ) => Promise<Record<string, unknown>> | Record<string, unknown>;
-    slots?: Record<string, React.ComponentType>;
+    slots?: Record<string, React.ComponentType<Record<string, unknown>>>;
+    slotProps?: Record<string, Record<string, unknown>>;
     loading?: boolean;
   }) => {
     const firstRow = rows[0] || {
@@ -100,6 +102,7 @@ vi.mock('@mui/x-data-grid', () => ({
         {slots.noRowsOverlay && React.createElement(slots.noRowsOverlay)}
         {slots.noResultsOverlay && React.createElement(slots.noResultsOverlay)}
         {slots.toolbar && React.createElement(slots.toolbar)}
+        {slots.footer && React.createElement(slots.footer, slotProps.footer)}
       </div>
     );
   },
@@ -109,6 +112,10 @@ vi.mock('@mui/x-data-grid', () => ({
   GridToolbarFilterButton: () => <button>Filter</button>,
   GridToolbarQuickFilter: () => <input aria-label='quick filter' />,
   Toolbar: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+  GridFooterContainer: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
+  GridPagination: () => <div data-testid='grid-pagination' />,
 }));
 
 vi.mock('@mui/x-date-pickers/LocalizationProvider', () => ({
