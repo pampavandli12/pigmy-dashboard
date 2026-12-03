@@ -6,16 +6,15 @@ export type AppConfig = {
   logLevel: LogLevel;
 };
 
-// Fallbacks used when an env var is not set. VITE_* values (see .env.* files and
-// the deploy platform) take precedence, so the API domain is configurable per build.
-const DEFAULT_API_DOMAIN = 'https://dashboard-service.pigmyconnect.in';
+// API domain is fixed for all environments and is not configurable via env vars.
+const API_DOMAIN = 'https://dashboard-service.pigmyconnect.in';
 const DEFAULT_API_TIMEOUT = import.meta.env.PROD ? 10000 : 30000;
 const DEFAULT_LOG_LEVEL: LogLevel = import.meta.env.PROD ? 'error' : 'debug';
 
 const parsedTimeout = Number(import.meta.env.VITE_API_TIMEOUT);
 
 export const appConfig: AppConfig = {
-  apiDomain: import.meta.env.VITE_API_DOMAIN || DEFAULT_API_DOMAIN,
+  apiDomain: API_DOMAIN,
   apiTimeout: Number.isFinite(parsedTimeout) && parsedTimeout > 0
     ? parsedTimeout
     : DEFAULT_API_TIMEOUT,

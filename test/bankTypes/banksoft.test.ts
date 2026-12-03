@@ -30,9 +30,12 @@ describe('banksoftHandler', () => {
 
     await expect(
       banksoftHandler.uploadAccounts({
-        fileContent: [',77', '001,100,,Asha,500,2026-04-27', 'bad-row'].join(
-          '\n',
-        ),
+        fileContent: [
+          ',77,,,,24.04.26',
+          '001,100,,Asha,500,02.02.26',
+          '001,101,,Bala,600,19.02.26',
+          'bad-row',
+        ].join('\n'),
         bankCode: 'BANK1',
       }),
     ).resolves.toBe('uploaded');
@@ -46,7 +49,14 @@ describe('banksoftHandler', () => {
           accountNumber: '100',
           customerName: 'Asha',
           currentBalance: 500,
-          lastDepositDate: '2026-04-27',
+          lastDepositDate: '24-04-26',
+        },
+        {
+          schemeId: '001',
+          accountNumber: '101',
+          customerName: 'Bala',
+          currentBalance: 600,
+          lastDepositDate: '24-04-26',
         },
       ],
     });
