@@ -118,44 +118,6 @@ export const createDepositSchema = z.object({
         iss.input === undefined ? 'Field is required.' : 'Invalid input.',
     })
     .min(1, 'Voucher ID is required'),
-
-  dateRange: z
-    .object({
-      startDate: z
-        .date({
-          error: (iss) =>
-            iss.input === undefined ? 'Field is required.' : 'Invalid input.',
-        })
-        .or(
-          z
-            .string({
-              error: (iss) =>
-                iss.input === undefined
-                  ? 'Field is required.'
-                  : 'Invalid input.',
-            })
-            .datetime(),
-        ),
-      endDate: z
-        .date({
-          error: (iss) =>
-            iss.input === undefined ? 'Field is required.' : 'Invalid input.',
-        })
-        .or(
-          z
-            .string({
-              error: (iss) =>
-                iss.input === undefined
-                  ? 'Field is required.'
-                  : 'Invalid input.',
-            })
-            .datetime(),
-        ),
-    })
-    .refine((data) => data.startDate <= data.endDate, {
-      message: 'Start date must be before or equal to end date',
-      path: ['endDate'],
-    }),
 });
 
 export type CreateDepositFormValues = z.infer<typeof createDepositSchema>;

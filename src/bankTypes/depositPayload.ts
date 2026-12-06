@@ -1,4 +1,3 @@
-import dayjs from 'dayjs';
 import type { CreateDepositPayload } from '../types/Agent';
 import type { CreateDepositInput } from './types';
 
@@ -14,6 +13,4 @@ export const buildCreateDepositPayload = ({
   bankCode,
   depositingAmount: formValues.depositingAmount,
   voucherId: formValues.voucherId,
-  from: dayjs(formValues.dateRange.startDate).format('YYYY-MM-DD'),
-  to: dayjs(formValues.dateRange.endDate).format('YYYY-MM-DD'),
 });

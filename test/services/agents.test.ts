@@ -106,8 +106,6 @@ describe('agents service', () => {
       bankCode: 'BANK1',
       depositingAmount: 100,
       voucherId: 'V1',
-      from: '2026-04-01',
-      to: '2026-04-02',
     };
     await expect(createBanksoftDeposit(depositPayload)).resolves.toBe('post-data');
     expect(apiMock.post).toHaveBeenLastCalledWith(

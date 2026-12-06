@@ -11,8 +11,6 @@ import {
   type SubmitHandler,
   type Resolver,
 } from 'react-hook-form';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-import dayjs from 'dayjs';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
@@ -107,48 +105,6 @@ export default function CreateDepositModal({
                     error={!!errors.voucherId}
                     helperText={errors.voucherId?.message}
                   />
-                )}
-              />
-
-              <Controller
-                name='dateRange.startDate'
-                control={control}
-                render={({ field: { onChange, value } }) => (
-                  <Box sx={{ mb: errors.dateRange?.startDate ? 1 : 0 }}>
-                    <DatePicker
-                      label='Start Date'
-                      value={value ? dayjs(value) : null}
-                      onChange={(date) => onChange(date?.toISOString() || null)}
-                      slotProps={{
-                        textField: {
-                          fullWidth: true,
-                          error: !!errors.dateRange?.startDate,
-                          helperText: errors.dateRange?.startDate?.message,
-                        },
-                      }}
-                    />
-                  </Box>
-                )}
-              />
-
-              <Controller
-                name='dateRange.endDate'
-                control={control}
-                render={({ field: { onChange, value } }) => (
-                  <Box sx={{ mb: errors.dateRange?.endDate ? 1 : 0 }}>
-                    <DatePicker
-                      label='End Date'
-                      value={value ? dayjs(value) : null}
-                      onChange={(date) => onChange(date?.toISOString() || null)}
-                      slotProps={{
-                        textField: {
-                          fullWidth: true,
-                          error: !!errors.dateRange?.endDate,
-                          helperText: errors.dateRange?.endDate?.message,
-                        },
-                      }}
-                    />
-                  </Box>
                 )}
               />
           </Box>

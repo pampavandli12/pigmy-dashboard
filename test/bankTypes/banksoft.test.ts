@@ -73,10 +73,6 @@ describe('banksoftHandler', () => {
       formValues: {
         depositingAmount: 50,
         voucherId: 'V1',
-        dateRange: {
-          startDate: '2026-04-01T00:00:00.000Z',
-          endDate: '2026-04-02T00:00:00.000Z',
-        },
       },
     });
 
@@ -86,8 +82,6 @@ describe('banksoftHandler', () => {
       bankCode: 'BANK1',
       depositingAmount: 50,
       voucherId: 'V1',
-      from: '2026-04-01',
-      to: '2026-04-02',
     });
     expect(helperApi.generateDepositDatFile).toHaveBeenCalledWith(response);
   });

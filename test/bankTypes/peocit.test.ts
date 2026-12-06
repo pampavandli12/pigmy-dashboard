@@ -76,10 +76,6 @@ describe('peocitHandler', () => {
       formValues: {
         depositingAmount: 150,
         voucherId: '4e56',
-        dateRange: {
-          startDate: '2026-09-15T00:00:00.000Z',
-          endDate: '2026-09-17T00:00:00.000Z',
-        },
       },
     });
 
@@ -89,8 +85,6 @@ describe('peocitHandler', () => {
       bankCode: 'PEO123',
       depositingAmount: 150,
       voucherId: '4e56',
-      from: '2026-09-15',
-      to: '2026-09-17',
     });
     expect(helperApi.generatePeocitDepositDatFile).toHaveBeenCalledWith(response);
   });

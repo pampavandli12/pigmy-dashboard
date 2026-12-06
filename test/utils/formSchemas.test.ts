@@ -72,30 +72,18 @@ describe('formSchemas', () => {
       createDepositSchema.safeParse({
         depositingAmount: '1500',
         voucherId: 'V-1',
-        dateRange: {
-          startDate: '2026-04-01T00:00:00.000Z',
-          endDate: '2026-04-02T00:00:00.000Z',
-        },
       }).success,
     ).toBe(true);
     expect(
       createDepositSchema.safeParse({
         depositingAmount: 0,
         voucherId: '',
-        dateRange: {
-          startDate: new Date('2026-04-03'),
-          endDate: new Date('2026-04-02'),
-        },
       }).success,
     ).toBe(false);
     expect(
       createDepositSchema.safeParse({
         depositingAmount: 10,
-        voucherId: 'V-2',
-        dateRange: {
-          startDate: 123,
-          endDate: undefined,
-        },
+        voucherId: undefined,
       }).success,
     ).toBe(false);
 
@@ -137,31 +125,19 @@ describe('formSchemas', () => {
       createDepositSchema.safeParse({
         depositingAmount: '100',
         voucherId: 123,
-        dateRange: {
-          startDate: true,
-          endDate: false,
-        },
       }).success,
     ).toBe(false);
 
     expect(
       createDepositSchema.safeParse({
         depositingAmount: '100',
-        dateRange: {
-          startDate: '2026-04-01T00:00:00.000Z',
-          endDate: '2026-04-02T00:00:00.000Z',
-        },
       }).success,
     ).toBe(false);
 
     expect(
       createDepositSchema.safeParse({
-        depositingAmount: '100',
+        depositingAmount: '-100',
         voucherId: 'V-3',
-        dateRange: {
-          startDate: undefined,
-          endDate: undefined,
-        },
       }).success,
     ).toBe(false);
 

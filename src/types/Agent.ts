@@ -24,8 +24,6 @@ export interface CreateDepositPayload {
   bankCode: string;
   depositingAmount: number;
   voucherId: string;
-  from: string | Date;
-  to: string | Date;
 }
 export interface PastDepositPayload {
   agentCode: number;

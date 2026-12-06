@@ -50,7 +50,10 @@ describe('CreateDepositModal', () => {
         ?.dispatchEvent(new SubmitEvent('submit', { bubbles: true }));
     });
 
-    expect(storeState.agentStore.createDeposit).not.toHaveBeenCalled();
+    expect(storeState.agentStore.createDeposit).toHaveBeenCalledWith(
+      expect.objectContaining({ depositingAmount: 100, voucherId: 'V1' }),
+      77,
+    );
     expect(onClose).toHaveBeenCalled();
     unmount();
   });

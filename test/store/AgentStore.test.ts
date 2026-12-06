@@ -157,10 +157,6 @@ describe('AgentStore', () => {
       {
         depositingAmount: 50,
         voucherId: 'V1',
-        dateRange: {
-          startDate: '2026-04-01T00:00:00.000Z',
-          endDate: '2026-04-02T00:00:00.000Z',
-        },
       },
       77,
     );
@@ -195,8 +191,8 @@ describe('AgentStore', () => {
       expect.objectContaining({
         name: 'Agent One',
         bankCode: 'BANK1',
-        from: '2026-04-01',
-        to: '2026-04-02',
+        depositingAmount: 50,
+        voucherId: 'V1',
       }),
     );
     expect(helperApi.generateDepositDatFile).toHaveBeenCalledTimes(2);
@@ -228,10 +224,6 @@ describe('AgentStore', () => {
       {
         depositingAmount: 150,
         voucherId: '4e56',
-        dateRange: {
-          startDate: '2026-09-15T00:00:00.000Z',
-          endDate: '2026-09-17T00:00:00.000Z',
-        },
       },
       77,
     );
@@ -278,10 +270,6 @@ describe('AgentStore', () => {
       {
         depositingAmount: 50,
         voucherId: 'V1',
-        dateRange: {
-          startDate: new Date('2026-04-01'),
-          endDate: new Date('2026-04-02'),
-        },
       },
       404,
     );
@@ -323,10 +311,6 @@ describe('AgentStore', () => {
       {
         depositingAmount: 50,
         voucherId: 'V2',
-        dateRange: {
-          startDate: '2026-04-01T00:00:00.000Z',
-          endDate: '2026-04-02T00:00:00.000Z',
-        },
       },
       404,
     );
@@ -349,10 +333,6 @@ describe('AgentStore', () => {
       {
         depositingAmount: 50,
         voucherId: 'V3',
-        dateRange: {
-          startDate: new Date('2026-04-01'),
-          endDate: new Date('2026-04-02'),
-        },
       },
       404,
     );
@@ -366,10 +346,6 @@ describe('AgentStore', () => {
       {
         depositingAmount: 50,
         voucherId: 'V4',
-        dateRange: {
-          startDate: new Date('2026-04-01'),
-          endDate: new Date('2026-04-02'),
-        },
       },
       404,
     );
@@ -400,10 +376,6 @@ describe('AgentStore', () => {
       {
         depositingAmount: 50,
         voucherId: 'V9',
-        dateRange: {
-          startDate: '2026-04-01T00:00:00.000Z',
-          endDate: '2026-04-02T00:00:00.000Z',
-        },
       },
       77,
     );
