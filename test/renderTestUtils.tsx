@@ -372,6 +372,7 @@ export const agent = {
   limitAmount: 1000,
   graceDays: 5,
   offlineTransactionLimit: 100,
+  transactionLimitPerUser: 5,
   password: '654321',
 } as const;
 

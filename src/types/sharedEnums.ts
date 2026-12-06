@@ -38,6 +38,7 @@ export type Agent = {
   limitAmount: number;
   graceDays: number;
   offlineTransactionLimit: number;
+  transactionLimitPerUser: number;
   status: 'Active' | 'inactive';
   password?: string;
 };

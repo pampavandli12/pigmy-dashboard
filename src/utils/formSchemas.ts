@@ -80,6 +80,15 @@ export const addAgentSchema = z.object({
         iss.input === undefined ? 'Field is required.' : 'Invalid input.',
     })
     .min(0, 'Offline transaction limit must be 0 or more'),
+
+  transactionLimitPerUser: z.coerce
+    .number({
+      error: (iss) =>
+        iss.input === undefined ? 'Field is required.' : 'Invalid input.',
+    })
+    .int('Transaction limit must be a whole number')
+    .min(0, 'Transaction limit must be 0 or more')
+    .default(0),
 });
 
 export type AddAgentFormInput = z.input<typeof addAgentSchema>;

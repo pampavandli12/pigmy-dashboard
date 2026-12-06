@@ -13,6 +13,7 @@ import {
   Alert,
   FormControlLabel,
   Switch,
+  Checkbox,
   InputAdornment,
 } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
@@ -20,7 +21,7 @@ import SaveIcon from '@mui/icons-material/Save';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import Container from '@mui/material/Container';
-import { useForm, Controller } from 'react-hook-form';
+import { useForm, Controller, useWatch } from 'react-hook-form';
 import {
   addAgentSchema,
   updateAgentSchema,
@@ -63,15 +64,22 @@ function AddAgent(props: AgentFormProps) {
     defaultValues: {
       status: 'Active',
       password: initialPassword,
+      transactionLimitPerUser: 0,
     },
   });
   const navigate = useNavigate();
+  const transactionLimitPerUserValue = useWatch({
+    control,
+    name: 'transactionLimitPerUser',
+  }) as number | undefined;
+  const transactionLimitEnabled = (transactionLimitPerUserValue ?? 0) > 0;
 
   useEffect(() => {
     if (defaultValues) {
       reset({
         ...defaultValues,
         status: defaultValues.status ?? 'Active',
+        transactionLimitPerUser: defaultValues.transactionLimitPerUser ?? 0,
       });
     }
   }, [defaultValues, reset]);
@@ -572,6 +580,60 @@ function AddAgent(props: AgentFormProps) {
                     }}
                   />
                 )}
+              />
+            </Box>
+            {/* Transaction Limit Per User */}
+            <Box>
+              <Typography
+                sx={{
+                  fontSize: '14px',
+                  fontWeight: 600,
+                  color: '#333333',
+                  mb: 1,
+                }}
+              >
+                Transaction Limit Per User
+              </Typography>
+              <Controller
+                name='transactionLimitPerUser'
+                control={control}
+                render={({ field }) => (
+                  <TextField
+                    fullWidth
+                    {...field}
+                    name='transactionLimitPerUser'
+                    type='number'
+                    disabled={!transactionLimitEnabled}
+                    placeholder='Enter Transaction Limit Per User'
+                    error={!!errors.transactionLimitPerUser}
+                    helperText={errors.transactionLimitPerUser?.message}
+                    variant='outlined'
+                    size='medium'
+                    slotProps={{
+                      htmlInput: { min: transactionLimitEnabled ? 1 : 0 },
+                    }}
+                    sx={{
+                      '& .MuiOutlinedInput-root': {
+                        borderRadius: '6px',
+                      },
+                    }}
+                  />
+                )}
+              />
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    name='transactionLimitPerUserEnabled'
+                    checked={transactionLimitEnabled}
+                    onChange={(_, checked) =>
+                      setValue('transactionLimitPerUser', checked ? 1 : 0, {
+                        shouldDirty: true,
+                        shouldValidate: true,
+                      })
+                    }
+                  />
+                }
+                label='Set Transaction per Account Limit'
               />
             </Box>
             {isUpdate && (

@@ -59,6 +59,7 @@ const agent: Agent = {
   limitAmount: 1000,
   graceDays: 5,
   offlineTransactionLimit: 100,
+  transactionLimitPerUser: 5,
 };
 
 const validAgentPayload = {

@@ -83,6 +83,7 @@ describe('agents service', () => {
       status: 'active' as const,
       limitAmount: 1000,
       offlineTransactionLimit: 100,
+      transactionLimitPerUser: 5,
     };
 
     await expect(createAgent(agent, 'BANK1')).resolves.toBe('post-data');

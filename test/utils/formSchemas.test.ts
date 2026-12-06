@@ -32,8 +32,14 @@ describe('formSchemas', () => {
         type: 'agent',
         limitAmount: '2500',
         offlineTransactionLimit: '0',
+        transactionLimitPerUser: '3',
       }),
-    ).toMatchObject({ agentCode: 101, limitAmount: 2500, status: 'Active' });
+    ).toMatchObject({
+      agentCode: 101,
+      limitAmount: 2500,
+      status: 'Active',
+      transactionLimitPerUser: 3,
+    });
     expect(
       updateAgentSchema.parse({
         name: 'Ravi Kumar',
