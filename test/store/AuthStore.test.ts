@@ -27,13 +27,17 @@ describe('AuthStore', () => {
     useAuthStore.getState().setToken('token');
     useAuthStore.getState().setBankName('Bank');
     useAuthStore.getState().setBankCode('BANK2');
-    useAuthStore.getState().setBankType('banksoft');
+    useAuthStore.getState().setBankType('banksoft_offline');
+    useAuthStore
+      .getState()
+      .setSchemes([{ schemeID: '011D', schemeName: 'Pigmy Deposit' }]);
     useAuthStore.getState().setHydrated();
     expect(useAuthStore.getState()).toMatchObject({
       token: 'token',
       bankName: 'Bank',
       bankCode: 'BANK2',
-      bankType: 'banksoft',
+      bankType: 'banksoft_offline',
+      schemes: [{ schemeID: '011D', schemeName: 'Pigmy Deposit' }],
       isHydrated: true,
     });
 
@@ -43,6 +47,7 @@ describe('AuthStore', () => {
       bankName: null,
       bankCode: null,
       bankType: null,
+      schemes: [],
     });
   });
 });

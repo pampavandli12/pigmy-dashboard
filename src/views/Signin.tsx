@@ -42,6 +42,7 @@ function Signin() {
         setCity,
         setBankType,
         setSubBranches,
+        setSchemes,
       } = useAuthStore.getState();
       setToken(response.token);
       setBankName(response.bankName);
@@ -49,6 +50,7 @@ function Signin() {
       setCity(response.city);
       setBankType(response.bankType);
       setSubBranches(response.subBranches ?? []);
+      setSchemes(response.schemes ?? []);
       navigate('/', { replace: true });
     } catch (error) {
       logger.error('Login failed:', error);

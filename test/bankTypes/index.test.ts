@@ -12,6 +12,10 @@ describe('getBankTypeHandler', () => {
     expect(getBankTypeHandler('peocit')).toBe(peocitHandler);
   });
 
+  it('uses the banksoft handler for banksoft_offline for now', () => {
+    expect(getBankTypeHandler('banksoft_offline')).toBe(banksoftHandler);
+  });
+
   it('falls back to banksoft when bank type is missing', () => {
     expect(getBankTypeHandler(null)).toBe(banksoftHandler);
   });

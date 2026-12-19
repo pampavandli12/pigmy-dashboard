@@ -10,12 +10,18 @@ export type LoginSubBranch = {
   city: string;
 };
 
+export type LoginScheme = {
+  schemeID: string;
+  schemeName: string;
+};
+
 export type LoginResponse = {
   bankName: string;
   bankCode: string;
   token: string;
   city: string;
-  subBranches: LoginSubBranch[];
+  schemes: LoginScheme[] | null;
+  subBranches: LoginSubBranch[] | null;
   bankType: string;
 };
 export const Status = {
