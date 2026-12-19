@@ -7,6 +7,9 @@ export const DEFAULT_BANK_TYPE: BankType = 'banksoft';
 
 const bankTypeHandlers: Record<BankType, BankTypeHandler> = {
   banksoft: banksoftHandler,
+  // Temporary: banksoft_offline reuses the banksoft flow until its own
+  // import/export handler is built.
+  banksoft_offline: banksoftHandler,
   peocit: peocitHandler,
   sledger: sledgerHandler,
 };

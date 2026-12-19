@@ -10,12 +10,18 @@ export type LoginSubBranch = {
   city: string;
 };
 
+export type LoginScheme = {
+  schemeID: string;
+  schemeName: string;
+};
+
 export type LoginResponse = {
   bankName: string;
   bankCode: string;
   token: string;
   city: string;
-  subBranches: LoginSubBranch[];
+  schemes: LoginScheme[] | null;
+  subBranches: LoginSubBranch[] | null;
   bankType: string;
 };
 export const Status = {
@@ -65,9 +71,3 @@ export const CollectionStatus = {
 } as const;
 export type CollectionStatus =
   (typeof CollectionStatus)[keyof typeof CollectionStatus];
-
-export const SchemeType = {
-  PigmyDeposit: 'Pigmy Deposit',
-  DailyDeposit: 'Daily Deposit',
-} as const;
-export type SchemeType = (typeof SchemeType)[keyof typeof SchemeType];

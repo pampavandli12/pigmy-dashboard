@@ -46,6 +46,7 @@ describe('Signin', () => {
       bankCode: 'NEW',
       city: 'Chennai',
       bankType: 'banksoft',
+      schemes: [],
       subBranches: [],
     });
 
@@ -75,6 +76,60 @@ describe('Signin', () => {
     });
 
     expect(login).toHaveBeenCalled();
+    unmount();
+  });
+
+  it('stores the banksoft_offline login response with schemes and null subBranches', async () => {
+    const storeState = getRenderStoreState();
+    storeState.auth.token = null;
+    vi.mocked(login).mockResolvedValue({
+      bankName: 'Offline Bank',
+      bankCode: 'OFF123',
+      token: 'offline-token',
+      city: 'gadag',
+      schemes: [{ schemeID: '011D', schemeName: 'Pigmy Deposit' }],
+      subBranches: null,
+      bankType: 'banksoft_offline',
+    });
+    const { container, unmount } = renderRouteNode(
+      <Signin />,
+      '/signin',
+      '/signin',
+    );
+
+    const inputs = Array.from(container.querySelectorAll('input'));
+
+    act(() => {
+      [
+        ['OFF123', inputs[0]],
+        ['admin', inputs[1]],
+        ['secret1', inputs[2]],
+      ].forEach(([value, input]) => {
+        if (input instanceof HTMLInputElement) {
+          Object.getOwnPropertyDescriptor(
+            HTMLInputElement.prototype,
+            'value',
+          )?.set?.call(input, value as string);
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+    });
+
+    await act(async () => {
+      container
+        .querySelector('form')
+        ?.dispatchEvent(new SubmitEvent('submit', { bubbles: true }));
+    });
+
+    expect(login).toHaveBeenCalled();
+    expect(storeState.auth).toMatchObject({
+      token: 'offline-token',
+      bankCode: 'OFF123',
+      bankType: 'banksoft_offline',
+      schemes: [{ schemeID: '011D', schemeName: 'Pigmy Deposit' }],
+      subBranches: [],
+    });
     unmount();
   });
 

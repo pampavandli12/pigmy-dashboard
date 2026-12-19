@@ -183,6 +183,7 @@ const storeState = vi.hoisted(() => {
       bankName: string;
       city: string;
     }>,
+    schemes: [] as Array<{ schemeID: string; schemeName: string }>,
     isHydrated: true,
     setToken: (token: string) => {
       auth.token = token;
@@ -204,6 +205,9 @@ const storeState = vi.hoisted(() => {
     ) => {
       auth.subBranches = subBranches;
     },
+    setSchemes: (schemes: Array<{ schemeID: string; schemeName: string }>) => {
+      auth.schemes = schemes;
+    },
     setHydrated: () => {
       auth.isHydrated = true;
     },
@@ -214,6 +218,7 @@ const storeState = vi.hoisted(() => {
       auth.city = null;
       auth.bankType = null;
       auth.subBranches = [];
+      auth.schemes = [];
     },
   };
   const alert = {
@@ -383,6 +388,7 @@ export const resetRenderStores = () => {
   storeState.auth.city = 'Chennai';
   storeState.auth.bankType = null;
   storeState.auth.subBranches = [];
+  storeState.auth.schemes = [];
   storeState.auth.isHydrated = true;
   storeState.alert.alert = { open: false, message: '', severity: 'success' };
   Object.assign(storeState.agentStore, {

@@ -5,7 +5,7 @@ import Select, { type SelectChangeEvent } from '@mui/material/Select';
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { Box, Paper, Popper, TextField, Typography } from '@mui/material';
 import { useAuthStore } from '../store/AuthStore';
-import { CollectionStatus, SchemeType, Status } from '../types/sharedEnums';
+import { CollectionStatus, Status } from '../types/sharedEnums';
 import Button from '@mui/material/Button';
 import { useReportStore } from '../store/ReportStore';
 import { DayPicker, type DateRange } from 'react-day-picker';
@@ -53,6 +53,7 @@ function Reports() {
   const hasFetchedInitialReportRef = useRef(false);
 
   const subBranches = useAuthStore((state) => state.subBranches);
+  const schemes = useAuthStore((state) => state.schemes);
   const currentBankCode = useAuthStore((state) => state.bankCode);
   const currentBankName = useAuthStore((state) => state.bankName);
   const currentCity = useAuthStore((state) => state.city);
@@ -67,6 +68,8 @@ function Reports() {
     (state) => state.reportLoadingStatus,
   );
   const bankCode = selectedBankCode ?? currentBankCode ?? '';
+  // Persisted state from before schemes were stored may lack this field.
+  const schemeOptions = Array.isArray(schemes) ? schemes : [];
 
   const branchOptions = useMemo(() => {
     const currentBranch = currentBankCode
@@ -240,9 +243,9 @@ function Reports() {
             onChange={(event) => setDepositType(event.target.value as string)}
           >
             <MenuItem value='ALL'>All Scheme Types</MenuItem>
-            {Object.values(SchemeType).map((type) => (
-              <MenuItem key={type} value={type}>
-                {type}
+            {schemeOptions.map((scheme) => (
+              <MenuItem key={scheme.schemeID} value={scheme.schemeName}>
+                {scheme.schemeName}
               </MenuItem>
             ))}
           </Select>

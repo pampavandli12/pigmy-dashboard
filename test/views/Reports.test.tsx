@@ -1,10 +1,25 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { act } from 'react';
 import {
   getRenderStoreState,
   renderRoute,
+  renderRouteNode,
   resetRenderStores,
 } from '../renderTestUtils';
 import Reports from '../../src/views/Reports';
+
+const loginSchemes = [
+  { schemeID: '011D', schemeName: 'Pigmy Deposit' },
+  { schemeID: '012D', schemeName: 'Daily Deposit' },
+];
+
+const openSchemeSelect = (container: HTMLElement) => {
+  const select = container.querySelector('#report-scheme-select');
+  act(() => {
+    select?.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+  });
+  return Array.from(document.body.querySelectorAll('[role="option"]'));
+};
 
 describe('Reports', () => {
   beforeEach(() => {
@@ -87,5 +102,54 @@ describe('Reports', () => {
     const html = renderRoute(<Reports />);
 
     expect(html).toContain('Total Collected Amount: 0');
+  });
+
+  it('lists the scheme types from the login response in the scheme select', () => {
+    getRenderStoreState().auth.schemes = loginSchemes;
+    const { container, unmount } = renderRouteNode(<Reports />);
+
+    const options = openSchemeSelect(container).map((o) => o.textContent);
+
+    expect(options).toEqual([
+      'All Scheme Types',
+      'Pigmy Deposit',
+      'Daily Deposit',
+    ]);
+    unmount();
+  });
+
+  it('sends the selected scheme name as schemeType when applying the filter', async () => {
+    getRenderStoreState().auth.schemes = loginSchemes;
+    const { container, unmount } = renderRouteNode(<Reports />);
+    const { reportStore } = getRenderStoreState();
+
+    const pigmy = openSchemeSelect(container).find(
+      (o) => o.textContent === 'Pigmy Deposit',
+    );
+    act(() => {
+      pigmy?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    });
+    const applyButton = Array.from(container.querySelectorAll('button')).find(
+      (b) => b.textContent === 'Apply Filter',
+    );
+    await act(async () => {
+      applyButton?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    });
+
+    expect(reportStore.fetchReportData).toHaveBeenLastCalledWith(
+      expect.objectContaining({ schemeType: 'Pigmy Deposit' }),
+    );
+    unmount();
+  });
+
+  it('shows only the all option when schemes is not an array', () => {
+    // @ts-expect-error simulating persisted state from before schemes existed
+    getRenderStoreState().auth.schemes = undefined;
+    const { container, unmount } = renderRouteNode(<Reports />);
+
+    const options = openSchemeSelect(container).map((o) => o.textContent);
+
+    expect(options).toEqual(['All Scheme Types']);
+    unmount();
   });
 });
