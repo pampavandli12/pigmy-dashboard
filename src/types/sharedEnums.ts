@@ -71,9 +71,3 @@ export const CollectionStatus = {
 } as const;
 export type CollectionStatus =
   (typeof CollectionStatus)[keyof typeof CollectionStatus];
-
-export const SchemeType = {
-  PigmyDeposit: 'Pigmy Deposit',
-  DailyDeposit: 'Daily Deposit',
-} as const;
-export type SchemeType = (typeof SchemeType)[keyof typeof SchemeType];
