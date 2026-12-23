@@ -224,7 +224,7 @@ function Reports() {
           >
             <MenuItem value='ALL'>All Agents</MenuItem>
             {agents.map((agent) => (
-              <MenuItem key={agent.id} value={agent.id}>
+              <MenuItem key={agent.id} value={agent.agentCode}>
                 {agent.name}
               </MenuItem>
             ))}
