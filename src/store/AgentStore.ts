@@ -48,6 +48,8 @@ type State = {
 type Action = {
   fetchAgents: () => Promise<void>;
   fetchTransactions: (agentCode: number, date: string) => Promise<void>;
+  resetTransactions: () => void;
+  resetPastDeposits: () => void;
   createAgent: (payload: AddAgentFormValues) => Promise<void>;
   fetchAgentByCode: (agentCode: string) => Promise<void>;
   setSelectedAgent: (agent: Agent | null) => void;
@@ -166,6 +168,12 @@ export const useAgentStore = create<State & Action>((set) => ({
         Severity.Error,
       );
     }
+  },
+  resetTransactions: () => {
+    set({ transactions: [], fetchTransactionsLoadingStatus: Status.Idle });
+  },
+  resetPastDeposits: () => {
+    set({ pastDeposits: [], fetchPastDepositsLoadingStatus: Status.Idle });
   },
   updateAgent: async (agentCode: string, agentData: Partial<Agent>) => {
     set({ updateAgentLoadingStatus: Status.Loading });

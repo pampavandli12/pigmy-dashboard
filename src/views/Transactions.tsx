@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Box, Button, Typography } from '@mui/material';
 import {
   DataGrid,
+  GridFooterContainer,
+  GridPagination,
   GridToolbarFilterButton,
   GridToolbarQuickFilter,
   Toolbar,
@@ -14,6 +16,7 @@ import { useAgentStore } from '../store/AgentStore';
 import { Status, TransactionStatus } from '../types/sharedEnums';
 import { useParams } from 'react-router-dom';
 import NoRowsOverlay from '../components/NoRowsOverlay';
+import dayjs from 'dayjs';
 
 type TransactionRow = {
   trasactionId: number;
@@ -34,6 +37,37 @@ declare module '@mui/x-data-grid' {
     selectedDate: Dayjs | null;
     onDateChange: (date: Dayjs | null) => void;
   }
+  interface FooterPropsOverrides {
+    // Also declared by Reports, so the type and modifiers must match.
+    totalCollectedAmount: number;
+    totalDepositedAmount?: number;
+  }
+}
+
+type TransactionsFooterProps = {
+  totalCollectedAmount: number;
+  totalDepositedAmount?: number;
+};
+
+// Defined at module scope so the footer keeps a stable component identity and
+// is not remounted on every parent re-render.
+function TransactionsFooter({
+  totalCollectedAmount,
+  totalDepositedAmount = 0,
+}: TransactionsFooterProps) {
+  return (
+    <GridFooterContainer>
+      <Box sx={{ display: 'flex', gap: 3, flexWrap: 'wrap', pl: 2 }}>
+        <Typography variant='body2' sx={{ fontWeight: 600 }}>
+          {`Total Collected Amount: ${totalCollectedAmount.toLocaleString()}`}
+        </Typography>
+        <Typography variant='body2' sx={{ fontWeight: 600 }}>
+          {`Total Deposited Amount: ${totalDepositedAmount.toLocaleString()}`}
+        </Typography>
+      </Box>
+      <GridPagination />
+    </GridFooterContainer>
+  );
 }
 
 // Defined at module scope so the toolbar keeps a stable component identity and
@@ -90,17 +124,20 @@ const NoTransactionsOverlay = () => (
 
 const gridSlots = {
   toolbar: TransactionsToolbar,
+  footer: TransactionsFooter,
   noRowsOverlay: NoTransactionsOverlay,
   noResultsOverlay: NoTransactionsOverlay,
 };
 
 function Transactions() {
-  const [selectedDate, setSelectedDate] = useState<Dayjs | null>(null);
+  const [selectedDate, setSelectedDate] = useState<Dayjs | null>(dayjs());
   const [openVoidModal, setOpenVoidModal] = useState(false);
   const [selectedTransactionId, setSelectedTransactionId] = useState<
     number | null
   >(null);
+
   const transactions = useAgentStore((state) => state.transactions);
+ 
   const transactionsLoadingStatus = useAgentStore(
     (state) => state.fetchTransactionsLoadingStatus,
   );
@@ -118,7 +155,25 @@ function Transactions() {
         selectedDate.format('YYYY-MM-DD'),
       );
     }
+    return () => {
+      useAgentStore.getState().resetTransactions();
+    }
   }, [selectedDate, fetchTransactions, params.agentCode]);
+
+
+  // Totals cover every loaded transaction, not just the visible page.
+  const { totalCollectedAmount, totalDepositedAmount } = useMemo(() => {
+    const totals = { totalCollectedAmount: 0, totalDepositedAmount: 0 };
+    for (const row of transactions as unknown as TransactionRow[]) {
+      const status = TransactionStatus[row.status] || row.status;
+      if (status === TransactionStatus.C) {
+        totals.totalCollectedAmount += row.collectedAmount ?? 0;
+      } else if (status === TransactionStatus.Deposited) {
+        totals.totalDepositedAmount += row.collectedAmount ?? 0;
+      }
+    }
+    return totals;
+  }, [transactions]);
 
   const isTransactionLoading = useMemo(
     () => transactionsLoadingStatus === Status.Loading,
@@ -246,6 +301,7 @@ function Transactions() {
               selectedDate,
               onDateChange: setSelectedDate,
             },
+            footer: { totalCollectedAmount, totalDepositedAmount },
           }}
           showToolbar
           initialState={{

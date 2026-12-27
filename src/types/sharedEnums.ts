@@ -59,6 +59,7 @@ export const Severity = {
 export type Severity = (typeof Severity)[keyof typeof Severity];
 export const TransactionStatus = {
   C: 'Collected',
+  Deposited: 'Deposited',
   Failed: 'Failed',
   Pending: 'Pending',
 } as const;

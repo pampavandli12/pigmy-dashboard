@@ -259,6 +259,8 @@ const storeState = vi.hoisted(() => {
     exportDepositeById: vi.fn(),
     createDeposit: vi.fn(),
     fetchPastDeposits: vi.fn(),
+    resetTransactions: vi.fn(),
+    resetPastDeposits: vi.fn(),
     resetDevice: vi.fn(),
     voidTransaction: vi.fn(),
   };

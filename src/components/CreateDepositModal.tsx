@@ -122,7 +122,7 @@ export default function CreateDepositModal({
             variant='contained'
             disabled={isCreateDepositLoading || isSubmitting}
           >
-            Create Deposit
+            Submit
           </Button>
         </DialogActions>
       </Dialog>

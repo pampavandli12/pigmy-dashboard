@@ -48,7 +48,7 @@ describe('AccountsView', () => {
   });
 
   it('renders customer deposits', () => {
-    expect(renderRoute(<AccountsView />)).toContain('Customer Deposits');
+    expect(renderRoute(<AccountsView />)).toContain('Customer Accounts');
   });
 
   it('handles user and phone number uploads', async () => {

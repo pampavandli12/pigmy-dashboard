@@ -188,10 +188,10 @@ function AccountsView() {
       >
         <Box>
           <Typography variant='h4' sx={{ fontWeight: 800, mb: 0.5, mt: 1 }}>
-            Customer Deposits
+            Customer Accounts
           </Typography>
           <Typography sx={{ color: 'text.secondary', mb: 2 }}>
-            View, search, and manage all customer deposits.
+            View, search, and manage all customer accounts.
           </Typography>
         </Box>
         <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>

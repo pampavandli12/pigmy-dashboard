@@ -147,6 +147,9 @@ function Deposits() {
     if (fetchAgentsLoadingStatus === Status.Idle) {
       fetchAgents();
     }
+    return () => {
+      useAgentStore.getState().resetPastDeposits();
+    }
   }, [fetchAgentsLoadingStatus, fetchAgents]);
   const columns = useMemo<GridColDef[]>(
     () => [
