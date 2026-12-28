@@ -1,5 +1,6 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as XLSX from 'xlsx';
+import { strFromU8, unzipSync } from 'fflate';
 import { MOCK_DEPOSIT_RESPONSE } from '../fixtures/deposits';
 import {
   generateDepositDatFile,
@@ -47,8 +48,24 @@ const createWorkbookFile = (
   });
 };
 
+// Local time, so the expected folder name is the same in every timezone.
+const DOWNLOAD_TIME = new Date(2026, 3, 12, 14, 5, 9);
+const FOLDER = '2026-04-12_14-05-09';
+
+const readZippedDatFile = (zip: Uint8Array) => {
+  const files = unzipSync(zip);
+  expect(Object.keys(files)).toEqual([`${FOLDER}/`, `${FOLDER}/pcrx.dat`]);
+  return strFromU8(files[`${FOLDER}/pcrx.dat`]!);
+};
+
 describe('helpers', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(DOWNLOAD_TIME);
+  });
+
   afterEach(() => {
+    vi.useRealTimers();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
   });
@@ -102,7 +119,7 @@ describe('helpers', () => {
     const removeChild = vi.fn();
     const createObjectURL = vi.fn(() => 'blob:deposit');
     const revokeObjectURL = vi.fn();
-    const blobParts: string[] = [];
+    const blobParts: Uint8Array[] = [];
 
     vi.stubGlobal('document', {
       body: { appendChild, removeChild },
@@ -111,7 +128,7 @@ describe('helpers', () => {
     vi.stubGlobal('URL', { createObjectURL, revokeObjectURL });
     vi.stubGlobal(
       'Blob',
-      vi.fn(function BlobMock(parts: string[]) {
+      vi.fn(function BlobMock(parts: Uint8Array[]) {
         blobParts.push(...parts);
         return { parts };
       }),
@@ -119,14 +136,14 @@ describe('helpers', () => {
 
     generateDepositDatFile(MOCK_DEPOSIT_RESPONSE);
 
-    expect(blobParts[0]).toBe(
+    expect(readZippedDatFile(blobParts[0]!)).toBe(
       [
         '    ,00000001,     2,2000            ,000001,12.04.26,12345678',
         '012d,00000003,   500,Rahul Mehta     ,000000,12.04.26,   500',
         '017d,00000003,  1500,Rahul Mehta     ,000000,12.04.26,  1500',
       ].join('\n'),
     );
-    expect(link).toMatchObject({ href: 'blob:deposit', download: 'pcrx.dat' });
+    expect(link).toMatchObject({ href: 'blob:deposit', download: `${FOLDER}.zip` });
     expect(appendChild).toHaveBeenCalledWith(link);
     expect(click).toHaveBeenCalled();
     expect(removeChild).toHaveBeenCalledWith(link);
@@ -140,7 +157,7 @@ describe('helpers', () => {
     const removeChild = vi.fn();
     const createObjectURL = vi.fn(() => 'blob:peocit');
     const revokeObjectURL = vi.fn();
-    const blobParts: string[] = [];
+    const blobParts: Uint8Array[] = [];
 
     vi.stubGlobal('document', {
       body: { appendChild, removeChild },
@@ -149,7 +166,7 @@ describe('helpers', () => {
     vi.stubGlobal('URL', { createObjectURL, revokeObjectURL });
     vi.stubGlobal(
       'Blob',
-      vi.fn(function BlobMock(parts: string[]) {
+      vi.fn(function BlobMock(parts: Uint8Array[]) {
         blobParts.push(...parts);
         return { parts };
       }),
@@ -181,14 +198,14 @@ describe('helpers', () => {
 
     generatePeocitDepositDatFile(response);
 
-    expect(blobParts[0]).toBe(
+    expect(readZippedDatFile(blobParts[0]!)).toBe(
       [
         ' 80292,000002,024950          ,001001,19.08.26,12341234',
         '380291,002500,GULABI P        ,015000,18.08.26,002500  ',
         '380260,004000,RANJIT RAJ P N  ,012450,18.08.26,004000  ',
       ].join('\r\n') + '\r\n',
     );
-    expect(link).toMatchObject({ href: 'blob:peocit', download: 'pcrx.dat' });
+    expect(link).toMatchObject({ href: 'blob:peocit', download: `${FOLDER}.zip` });
     expect(click).toHaveBeenCalled();
   });
 
@@ -199,7 +216,7 @@ describe('helpers', () => {
     const removeChild = vi.fn();
     const createObjectURL = vi.fn(() => 'blob:sledger');
     const revokeObjectURL = vi.fn();
-    const blobParts: string[] = [];
+    const blobParts: Uint8Array[] = [];
 
     vi.stubGlobal('document', {
       body: { appendChild, removeChild },
@@ -208,7 +225,7 @@ describe('helpers', () => {
     vi.stubGlobal('URL', { createObjectURL, revokeObjectURL });
     vi.stubGlobal(
       'Blob',
-      vi.fn(function BlobMock(parts: string[]) {
+      vi.fn(function BlobMock(parts: Uint8Array[]) {
         blobParts.push(...parts);
         return { parts };
       }),
@@ -242,14 +259,14 @@ describe('helpers', () => {
 
     generateSledgerDepositDatFile(response);
 
-    expect(blobParts[0]).toBe(
+    expect(readZippedDatFile(blobParts[0]!)).toBe(
       [
         '000,12345,         0052650.00,               00002,0000000001,28.09.26,12345',
         '001,PD001,DEPPD001144        ,MALINGARAYA         ,0001000.00,25.09.26,00001',
         '001,PD001,DEPPD001106        ,T. HAMPANAGOUDA PATI,0000200.00,25.09.26,00002',
       ].join('\n'),
     );
-    expect(link).toMatchObject({ href: 'blob:sledger', download: 'pcrx.dat' });
+    expect(link).toMatchObject({ href: 'blob:sledger', download: `${FOLDER}.zip` });
     expect(click).toHaveBeenCalled();
   });
 
