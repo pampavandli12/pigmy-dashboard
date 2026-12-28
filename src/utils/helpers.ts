@@ -10,6 +10,8 @@ import type {
   CreateSledgerDepositResponse,
 } from '../types/Agent';
 import * as XLSX from 'xlsx';
+import dayjs from 'dayjs';
+import { strToU8, zipSync } from 'fflate';
 import { useAlertStore } from '../store/AlertStore';
 
 /**
@@ -72,13 +74,16 @@ const formatAmount = (value: number, intDigits: number): string => {
   return `${fixed.slice(0, dotIndex).padStart(intDigits, '0')}${fixed.slice(dotIndex)}`;
 };
 
-// Shared browser download of a generated .DAT file.
+// Shared browser download of a generated .DAT file. Browsers can't download a
+// plain folder, so the file is zipped inside one named after the download time.
 const downloadDatFile = (content: string, filename: string): void => {
-  const blob = new Blob([content], { type: 'application/octet-stream' });
+  const folder = dayjs().format('YYYY-MM-DD_HH-mm-ss');
+  const zip = zipSync({ [folder]: { [filename]: strToU8(content) } });
+  const blob = new Blob([zip], { type: 'application/zip' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = filename;
+  link.download = `${folder}.zip`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
