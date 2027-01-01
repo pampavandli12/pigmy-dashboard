@@ -27,8 +27,10 @@ const buildUploadAccountsPayload = ({
   const users: UploadSledgerAccountPayload['users'] = [];
   rows.forEach((row) => {
     const columns = row.split(',');
-    const schemeId = trimColumn(columns[2]);
-    const [accountNumber] = trimColumn(columns[3]).split('-');
+    // Column holds the scheme letters plus the agent code, e.g. "SD044".
+    const schemeId = trimColumn(columns[2]).replace(/\d+$/, '');
+    // Column holds "<serial>-<account number>", e.g. "1-DEPSD0441".
+    const [, accountNumber] = trimColumn(columns[3]).split('-');
     const customerName = trimColumn(columns[5]);
     if (!accountNumber || !customerName) return; // skip invalid lines
     if (!branchCode) {

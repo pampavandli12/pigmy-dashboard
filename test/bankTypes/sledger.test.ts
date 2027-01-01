@@ -48,15 +48,15 @@ describe('sledgerHandler', () => {
       branchCode: '001',
       users: [
         {
-          schemeId: 'PD001',
-          accountNumber: '1',
+          schemeId: 'PD',
+          accountNumber: 'DEPPD0011',
           customerName: 'DEVARAJ',
           currentBalance: 1051,
           lastDepositDate: '28-09-26',
         },
         {
-          schemeId: 'PD001',
-          accountNumber: '2',
+          schemeId: 'PD',
+          accountNumber: 'DEPPD0012',
           customerName: 'SUGANAGODA',
           currentBalance: 4170,
           lastDepositDate: '28-09-26',
