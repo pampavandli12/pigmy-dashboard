@@ -152,15 +152,11 @@ function Reports() {
     [],
   );
 
-  const getRowId = useCallback(
-    (row: ReportResponse) =>
-      [
-        row.accountNumber,
-        row.collectedDate,
-        row.agentName,
-        row.collectedAmount,
-      ].join('-'),
-    [],
+  // The response has no transaction id and can hold identical records, so a
+  // row's position is its only unique value.
+  const rows = useMemo(
+    () => reportData.map((row, index) => ({ ...row, id: index })),
+    [reportData],
   );
 
   const gridSlots = useMemo(
@@ -321,12 +317,16 @@ function Reports() {
         }}
       >
         <DataGrid
-          rows={reportData}
+          rows={rows}
           columns={columns}
           loading={reportLoadingStatus === Status.Loading}
+          // Never add autoPageSize: combined with autoHeight it loops until
+          // React crashes on large reports.
           autoHeight
-          autoPageSize
-          getRowId={getRowId}
+          pageSizeOptions={[25, 50, 100]}
+          initialState={{
+            pagination: { paginationModel: { page: 0, pageSize: 25 } },
+          }}
           paginationMode='client'
           slots={gridSlots}
           slotProps={{ footer: { totalCollectedAmount } }}
